@@ -1,0 +1,61 @@
+{
+ "tema": "Lección 04 · Temporizadores, contadores y flancos",
+ "preguntas": [
+  {
+   "id": "TC04-001",
+   "enunciado": "Un ventilador debe seguir funcionando 30 s después de apagar el motor. ¿Qué bloque usas?",
+   "opciones": ["TON", "TP", "TOF", "CTU"],
+   "correcta": 2,
+   "explicacion": "TOF activa Q con IN y la mantiene PT después de que IN caiga: retardo a la desconexión."
+  },
+  {
+   "id": "TC04-002",
+   "enunciado": "¿Qué pasa si llamas a un TON dentro de un IF cuya condición deja de cumplirse?",
+   "opciones": ["El TON se resetea solo", "El TON deja de actualizarse y su Q se queda como estaba", "El TON sigue contando igual", "No compila"],
+   "correcta": 1,
+   "explicacion": "Un bloque de función solo se actualiza cuando se le llama. Hay que llamarlo siempre y poner la condición en IN."
+  },
+  {
+   "id": "TC04-003",
+   "enunciado": "¿Cuánto tiempo está activa la salida Q de un R_TRIG?",
+   "opciones": ["Un ciclo de la tarea", "Mientras la señal esté a TRUE", "Un segundo", "Hasta que se resetea"],
+   "correcta": 0,
+   "explicacion": "R_TRIG da un pulso de un solo ciclo en el flanco de subida."
+  },
+  {
+   "id": "TC04-004",
+   "enunciado": "Si sumas 1 a un contador con IF bSensor THEN, sin flanco, y la pieza tapa el sensor 1 s con un ciclo de 10 ms, ¿cuánto sube?",
+   "opciones": ["1", "10", "1000", "100"],
+   "correcta": 3,
+   "explicacion": "Sin flanco suma en cada ciclo: 1 s / 10 ms = 100 ciclos. Para contar piezas se usa R_TRIG o un contador CTU."
+  },
+  {
+   "id": "TC04-005",
+   "enunciado": "¿Qué indica la salida Q de un CTU?",
+   "opciones": ["Que la cuenta CV ha alcanzado el objetivo PV", "Que ha llegado un flanco", "Que el contador está a cero", "Que hay desbordamiento"],
+   "correcta": 0,
+   "explicacion": "Q se activa cuando CV >= PV. CV es la cuenta actual."
+  },
+  {
+   "id": "TC04-006",
+   "enunciado": "¿Hasta qué valor llega el CV de un CTU de Tc2_Standard?",
+   "opciones": ["255", "32 767", "65 535, porque es WORD", "4 294 967 295"],
+   "correcta": 2,
+   "explicacion": "En Tc2_Standard, PV y CV son WORD. Para totales mayores se usa un contador UDINT propio con R_TRIG."
+  },
+  {
+   "id": "TC04-007",
+   "enunciado": "¿Por qué necesitan dos temporizadores dos instancias distintas?",
+   "opciones": ["Porque cada instancia guarda su propio tiempo y estado", "Por rendimiento", "Porque TwinCAT limita a un uso por instancia", "No lo necesitan"],
+   "correcta": 0,
+   "explicacion": "Cada instancia de un FB tiene su memoria. Compartirla mezclaría los tiempos de los dos usos."
+  },
+  {
+   "id": "TC04-008",
+   "enunciado": "¿Qué hace un TP si su entrada IN vuelve a activarse mientras el pulso aún dura?",
+   "opciones": ["Reinicia el pulso desde cero", "Alarga el pulso al doble", "Corta el pulso", "Nada: el pulso sigue hasta completar PT"],
+   "correcta": 3,
+   "explicacion": "El TP no se redispara: el pulso dura PT desde el primer flanco, aunque IN cambie mientras tanto."
+  }
+ ]
+}
