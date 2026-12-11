@@ -1,0 +1,61 @@
+{
+ "tema": "Lección 07 · Proyecto final: cinta transportadora",
+ "preguntas": [
+  {
+   "id": "TC07-001",
+   "enunciado": "En el proyecto, ¿dónde se invierten las señales de los contactos NC (paro, seta, térmico)?",
+   "opciones": ["En FB_Cinta", "En PRG_IO_Leer, una sola vez", "En cada estado del CASE", "No se invierten"],
+   "correcta": 1,
+   "explicacion": "La capa de E/S traduce del hardware a señales de proceso. A partir de ahí, TRUE significa siempre que algo está pasando."
+  },
+  {
+   "id": "TC07-002",
+   "enunciado": "¿Qué hace el rearme con una alarma cuya causa sigue activa (por ejemplo, la seta aún pulsada)?",
+   "opciones": ["La borra igualmente", "Reinicia el PLC", "La mantiene: solo borra las alarmas sin causa", "La convierte en aviso"],
+   "correcta": 2,
+   "explicacion": "Al rearmar, cada alarma toma el valor actual de su causa: si sigue activa, la alarma se mantiene."
+  },
+  {
+   "id": "TC07-003",
+   "enunciado": "¿Por qué los tiempos tAviso, tVaciado y tAtasco son entradas del FB con valor por defecto?",
+   "opciones": ["Para poder ajustarlos sin modificar el código del bloque", "Porque TIME no se puede declarar en VAR", "Para que sean persistentes", "Para que vayan más rápido"],
+   "correcta": 0,
+   "explicacion": "Así cada instancia usa los valores por defecto o los que le pase quien la llama, sin tocar FB_Cinta."
+  },
+  {
+   "id": "TC07-004",
+   "enunciado": "¿En qué estados cuenta piezas FB_Cinta?",
+   "opciones": ["Solo en PARADA", "En todos", "Solo en ARRANCANDO", "En MARCHA y PARANDO, que es cuando la cinta se mueve"],
+   "correcta": 3,
+   "explicacion": "Mientras se vacía la cinta siguen saliendo piezas, así que también se cuentan en PARANDO."
+  },
+  {
+   "id": "TC07-005",
+   "enunciado": "¿Qué pasa si pulsas paro durante los 3 s de bocina?",
+   "opciones": ["El motor arranca igual", "Vuelve a PARADA sin arrancar el motor", "Pasa a FALLO", "Pasa a PARANDO"],
+   "correcta": 1,
+   "explicacion": "En ARRANCANDO, el paro devuelve la cinta a PARADA; el motor nunca llega a activarse."
+  },
+  {
+   "id": "TC07-006",
+   "enunciado": "Antes de poner bSimulacion a FALSE en una máquina real, ¿qué conviene hacer?",
+   "opciones": ["Nada", "Borrar la capa de simulación", "Enlazar GVL_IO y comprobar cada entrada en vista online sin energía de potencia", "Aumentar el tiempo de ciclo"],
+   "correcta": 2,
+   "explicacion": "Primero se verifica el cableado con seguridad, después se cambia a modo real y se repite el plan de pruebas en vacío."
+  },
+  {
+   "id": "TC07-007",
+   "enunciado": "¿Qué hace MAIN en este proyecto?",
+   "opciones": ["Solo llama a PRG_IO_Leer, PRG_Cinta y PRG_IO_Escribir, en ese orden", "Contiene la máquina de estados", "Gestiona las alarmas", "Lee directamente las entradas físicas"],
+   "correcta": 0,
+   "explicacion": "MAIN solo organiza el orden: leer E/S, lógica, escribir E/S. La lógica vive en su sitio."
+  },
+  {
+   "id": "TC07-008",
+   "enunciado": "¿Qué protege a las personas si alguien pulsa la seta en la máquina real?",
+   "opciones": ["El estado FALLO de FB_Cinta", "La luz intermitente", "El rearme", "El circuito de seguridad, que corta la energía; el programa solo informa"],
+   "correcta": 3,
+   "explicacion": "La seguridad de las personas depende del circuito de seguridad (cableado o PLC de seguridad), no del PLC estándar."
+  }
+ ]
+}

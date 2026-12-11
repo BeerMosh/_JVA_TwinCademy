@@ -181,3 +181,5 @@ table.datos td.num, table.datos th.num { text-align: right; font-variant-numeric
 .texto-ley .diagrama { overflow-x: auto; margin: 12px 0; text-align: center; }
 .texto-ley .diagrama svg { max-width: 100%; height: auto; }
 .texto-ley .diagrama details { text-align: left; }
+.texto-ley blockquote { margin: 12px 0; padding: 8px 14px; border-left: 4px solid var(--primario); background: var(--blanco-fondo); border-radius: 8px; }
+.texto-ley blockquote p { margin: 6px 0; }

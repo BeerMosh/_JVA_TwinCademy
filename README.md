@@ -35,6 +35,11 @@ Si la voz pronuncia mal un término, añádelo a `PRONUNCIACION` en `src/generar
 |---|---|
 | `01_instalar_y_primer_programa` | Instalar TwinCAT 3 y tu primer programa (curso "TwinCAT 3 desde cero") |
 | `02_variables_tipos_y_organizacion` | Variables, tipos de datos y organización del proyecto |
+| `03_control_y_maquina_de_estados` | Instrucciones de control y primera máquina de estados |
+| `04_temporizadores_contadores_flancos` | Temporizadores, contadores y flancos |
+| `05_funciones_y_bloques_de_funcion` | Funciones y bloques de función |
+| `06_tareas_y_entradas_salidas` | Tareas y entradas/salidas |
+| `07_proyecto_cinta_transportadora` | Proyecto final: cinta transportadora completa |
 
 Para crear una nueva, copia `data/temas/_plantilla/` y sigue su `LEEME.md`.
 
