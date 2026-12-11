@@ -1,0 +1,61 @@
+{
+ "tema": "Lección 06 · Tareas y entradas/salidas",
+ "preguntas": [
+  {
+   "id": "TC06-001",
+   "enunciado": "Tienes dos tareas con prioridad 20 y 25. ¿Cuál tiene más prioridad?",
+   "opciones": ["La de 25", "La de 20, porque número más bajo es más prioridad", "Las dos igual", "Depende del tiempo de ciclo"],
+   "correcta": 1,
+   "explicacion": "En TwinCAT, cuanto menor es el número, mayor es la prioridad."
+  },
+  {
+   "id": "TC06-002",
+   "enunciado": "Con un tiempo base de 1 ms, ¿qué tiempo de ciclo tiene una tarea de 10 ticks?",
+   "opciones": ["1 ms", "100 ms", "10 ms", "10 s"],
+   "correcta": 2,
+   "explicacion": "Tiempo de ciclo = ticks × tiempo base: 10 × 1 ms = 10 ms."
+  },
+  {
+   "id": "TC06-003",
+   "enunciado": "¿Qué regla evita problemas al compartir datos entre tareas?",
+   "opciones": ["Cada variable la escribe una sola tarea; las demás solo la leen", "Todas las variables deben ser globales", "Todas las tareas con la misma prioridad", "Usar siempre VAR_IN_OUT"],
+   "correcta": 0,
+   "explicacion": "Si dos tareas escriben la misma variable, el resultado depende de quién llegue antes. Un solo escritor por variable."
+  },
+  {
+   "id": "TC06-004",
+   "enunciado": "¿Cómo se declara una variable para enlazarla a una salida digital?",
+   "opciones": ["bMotor : OUTPUT BOOL;", "bMotor AT %I* : BOOL;", "bMotor AT %Q* : BOOL;", "bMotor : BOOL := %Q;"],
+   "correcta": 2,
+   "explicacion": "%Q* es salida y %I* entrada. El asterisco deja que TwinCAT asigne la dirección; luego se enlaza al canal."
+  },
+  {
+   "id": "TC06-005",
+   "enunciado": "Un pulsador de paro cableado normalmente cerrado (NC), ¿qué valor da en el PLC cuando NO está pulsado?",
+   "opciones": ["TRUE", "FALSE", "Depende del terminal", "Ninguno"],
+   "correcta": 0,
+   "explicacion": "Un contacto NC deja pasar la señal en reposo: llega TRUE. Al pulsar, o si se corta el cable, llega FALSE y la máquina para."
+  },
+  {
+   "id": "TC06-006",
+   "enunciado": "¿Dónde se guarda el enlace entre una variable AT %I* y el canal de un terminal?",
+   "opciones": ["En el código ST", "En el terminal EtherCAT", "En una variable persistente", "En el proyecto TwinCAT (configuración de E/S), no en el código"],
+   "correcta": 3,
+   "explicacion": "El mapeo es parte de la configuración del proyecto. Cambiar un sensor de canal no obliga a tocar el programa."
+  },
+  {
+   "id": "TC06-007",
+   "enunciado": "¿Qué ventaja tiene una capa de E/S (PRG_IO) entre el hardware y la lógica?",
+   "opciones": ["El programa va más rápido", "Permite simular sin hardware y corregir cambios de cableado en un solo sitio", "Evita tener que activar la configuración", "Ninguna, es solo estilo"],
+   "correcta": 1,
+   "explicacion": "La lógica trabaja con señales de proceso limpias; la capa de E/S traduce del hardware o de la simulación."
+  },
+  {
+   "id": "TC06-008",
+   "enunciado": "¿En qué orden conviene llamar a los programas en cada ciclo?",
+   "opciones": ["Escribir salidas, lógica, leer entradas", "Lógica, leer entradas, escribir salidas", "Leer entradas, lógica, escribir salidas", "Da igual"],
+   "correcta": 2,
+   "explicacion": "Así la lógica usa las entradas de este ciclo y sus resultados salen en el mismo ciclo."
+  }
+ ]
+}
