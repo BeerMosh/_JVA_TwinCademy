@@ -1,0 +1,61 @@
+{
+ "tema": "Lección 05 · Funciones y bloques de función",
+ "preguntas": [
+  {
+   "id": "TC05-001",
+   "enunciado": "¿Qué tipo de POU usarías para el control de un motor que se repite 10 veces en la máquina?",
+   "opciones": ["PROGRAM", "FUNCTION", "FUNCTION_BLOCK", "Una GVL"],
+   "correcta": 2,
+   "explicacion": "Un FUNCTION_BLOCK es una plantilla con memoria: declaras 10 instancias y cada una tiene su propio estado."
+  },
+  {
+   "id": "TC05-002",
+   "enunciado": "¿Por qué no puedes meter un TON dentro de una FUNCTION?",
+   "opciones": ["Porque TON es de pago", "Porque la función no tiene memoria entre llamadas y el TON perdería su tiempo", "Porque las funciones no admiten TIME", "Sí se puede sin problema"],
+   "correcta": 1,
+   "explicacion": "Las variables de una función empiezan de cero en cada llamada. Lo que necesita memoria va en un bloque de función."
+  },
+  {
+   "id": "TC05-003",
+   "enunciado": "¿Cómo devuelve su resultado una FUNCTION en ST?",
+   "opciones": ["Con RETURN valor", "En una VAR_OUTPUT obligatoria", "En una variable global", "Asignándolo al nombre de la función"],
+   "correcta": 3,
+   "explicacion": "El valor de retorno se asigna al propio nombre: F_Escalar := ...;"
+  },
+  {
+   "id": "TC05-004",
+   "enunciado": "Al llamar a un FB, ¿cómo se recoge una salida en la misma llamada?",
+   "opciones": ["bContactor => bSalida", "bContactor := bSalida", "bSalida := bContactor", "OUT(bContactor, bSalida)"],
+   "correcta": 0,
+   "explicacion": "Las entradas se asignan con := y las salidas se recogen con =>. También se puede leer después con instancia.salida."
+  },
+  {
+   "id": "TC05-005",
+   "enunciado": "¿Qué sección de un FB es su memoria interna, invisible desde fuera?",
+   "opciones": ["VAR_INPUT", "VAR_OUTPUT", "VAR", "VAR_IN_OUT"],
+   "correcta": 2,
+   "explicacion": "Las variables de VAR son internas del FB: temporizadores, flancos, pasos intermedios."
+  },
+  {
+   "id": "TC05-006",
+   "enunciado": "¿Cuál es la forma limpia de manejar 3 cintas iguales?",
+   "opciones": ["Copiar el código tres veces", "Un ARRAY[1..3] OF FB_Motor y un bucle FOR que llama a cada una", "Una sola instancia que se llama tres veces con entradas distintas", "Tres PROGRAM distintos"],
+   "correcta": 1,
+   "explicacion": "Un array de instancias y un FOR. Una sola instancia compartida mezclaría el estado de las tres cintas."
+  },
+  {
+   "id": "TC05-007",
+   "enunciado": "¿Por qué conviene no usar variables globales dentro de un FB?",
+   "opciones": ["Para poder probarlo y reutilizarlo en otra máquina: todo entra y sale por su interfaz", "Porque no compila", "Porque son más lentas", "Porque las globales no se ven desde un FB"],
+   "correcta": 0,
+   "explicacion": "Un FB que solo depende de sus entradas y salidas es independiente: se prueba solo y se lleva a otro proyecto o librería."
+  },
+  {
+   "id": "TC05-008",
+   "enunciado": "¿Qué hace VAR_IN_OUT?",
+   "opciones": ["Declara una variable que es entrada y salida a la vez, copiada", "Crea una variable global", "Pasa una variable externa por referencia: el FB la lee y la modifica directamente", "Es lo mismo que VAR"],
+   "correcta": 2,
+   "explicacion": "VAR_IN_OUT recibe una referencia a una variable externa; los cambios del FB se ven fuera al momento."
+  }
+ ]
+}
