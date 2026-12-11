@@ -1,0 +1,125 @@
+{
+ "tema": "Lección 01 · Instalar TwinCAT 3 y tu primer programa",
+ "preguntas": [
+  {
+   "id": "TC01-001",
+   "enunciado": "¿Qué es TwinCAT XAE?",
+   "opciones": [
+    "Un bus de campo de Beckhoff",
+    "El entorno de programación, basado en Visual Studio",
+    "La licencia de prueba",
+    "El runtime que ejecuta el PLC en tiempo real"
+   ],
+   "correcta": 1,
+   "explicacion": "XAE (eXtended Automation Engineering) es el entorno de ingeniería. El que ejecuta el programa es XAR, el runtime."
+  },
+  {
+   "id": "TC01-002",
+   "enunciado": "¿Hace falta un PLC Beckhoff para seguir este curso?",
+   "opciones": [
+    "Solo para la lección 01",
+    "Sí, como mínimo un CX",
+    "Sí, cualquier PLC con EtherCAT",
+    "No, el mismo PC puede programar y ejecutar el runtime para simular"
+   ],
+   "correcta": 3,
+   "explicacion": "TwinCAT permite usar tu propio PC como destino (Local), así que programas y simulas sin hardware."
+  },
+  {
+   "id": "TC01-003",
+   "enunciado": "¿Qué tipo de proyecto se elige en File → New → Project?",
+   "opciones": [
+    "TwinCAT XAE Project (XML format)",
+    "Standard PLC Project",
+    "TwinCAT HMI Project",
+    "Console App"
+   ],
+   "correcta": 0,
+   "explicacion": "Primero se crea el proyecto TwinCAT XAE; el Standard PLC Project se añade después dentro del nodo PLC."
+  },
+  {
+   "id": "TC01-004",
+   "enunciado": "Al crear un Standard PLC Project, ¿cada cuánto ejecuta la PlcTask el programa MAIN por defecto?",
+   "opciones": [
+    "Cada 1 ms",
+    "Una sola vez al arrancar",
+    "Cada 10 ms",
+    "Cada 100 ms"
+   ],
+   "correcta": 2,
+   "explicacion": "La PlcTask se crea con un ciclo de 10 ms, que se puede cambiar en sus propiedades."
+  },
+  {
+   "id": "TC01-005",
+   "enunciado": "¿Cuál es el orden de un ciclo de PLC?",
+   "opciones": [
+    "Ejecutar el programa y esperar a que cambien las entradas",
+    "Leer entradas y escribir salidas solo cuando cambian",
+    "Escribir salidas, leer entradas, ejecutar el programa",
+    "Leer entradas, ejecutar el programa, escribir salidas"
+   ],
+   "correcta": 3,
+   "explicacion": "En cada ciclo se leen las entradas, se ejecuta el código de arriba abajo y se escriben las salidas."
+  },
+  {
+   "id": "TC01-006",
+   "enunciado": "En un TON, ¿cuándo se pone Q a TRUE?",
+   "opciones": [
+    "Cada vez que se llama al bloque",
+    "Cuando IN lleva activo el tiempo PT",
+    "En cuanto IN se activa",
+    "Cuando IN se desactiva"
+   ],
+   "correcta": 1,
+   "explicacion": "TON es un temporizador con retardo a la conexión: Q se activa cuando IN ha estado TRUE durante PT."
+  },
+  {
+   "id": "TC01-007",
+   "enunciado": "¿Para qué sirve escribir IN := NOT tonParpadeo.Q?",
+   "opciones": [
+    "Para que no arranque nunca",
+    "Para que cuente hacia atrás",
+    "Para que el temporizador se reinicie solo y dé un pulso periódico",
+    "Para invertir la salida Q"
+   ],
+   "correcta": 2,
+   "explicacion": "Cuando Q se activa, en el ciclo siguiente IN pasa a FALSE y el TON se resetea; luego vuelve a contar. Así se obtiene un pulso cada PT."
+  },
+  {
+   "id": "TC01-008",
+   "enunciado": "¿Cuál es un literal de tiempo válido en ST?",
+   "opciones": [
+    "T#500MS",
+    "TIME(500)",
+    "500ms",
+    "#T500"
+   ],
+   "correcta": 0,
+   "explicacion": "Los literales de tiempo empiezan por T# (o TIME#): T#500MS, T#2S, T#1M30S."
+  },
+  {
+   "id": "TC01-009",
+   "enunciado": "¿Qué diferencia hay entre Write values y Force values?",
+   "opciones": [
+    "Son lo mismo",
+    "Write escribe una vez; Force mantiene el valor aunque el programa lo cambie",
+    "Force escribe una vez; Write lo mantiene",
+    "Write solo funciona con BOOL"
+   ],
+   "correcta": 1,
+   "explicacion": "Write values cambia el valor una vez y el programa puede sobrescribirlo. Force values lo fija hasta que se quite el forzado."
+  },
+  {
+   "id": "TC01-010",
+   "enunciado": "¿Qué hay que hacer para que el programa se ejecute en tu PC?",
+   "opciones": [
+    "Exportar el proyecto y abrirlo en el runtime",
+    "Solo compilar",
+    "Login y nada más",
+    "Destino Local, Activate Configuration, Run Mode, Login y Start"
+   ],
+   "correcta": 3,
+   "explicacion": "Se activa la configuración en el destino Local (con la licencia de prueba), TwinCAT pasa a Run Mode y después se hace Login y Start en el PLC."
+  }
+ ]
+}
