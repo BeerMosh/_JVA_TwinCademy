@@ -43,6 +43,10 @@ PRONUNCIACION = {
     r"\bVisual Studio\b": "Visual Estudio", r"\bRun\b": "Ran",
     r"\bUDINT\b": "u de int", r"\bDINT\b": "de int", r"\bLREAL\b": "ele real", r"\bTO\b": "tu",
     r"\bDUTs?\b": "dut", r"\bGVL\b": "ge uve ele", r"\bPOUs?\b": "pe o u", r"\bR TRIG\b": "erre trig",
+    r"\bTOF\b": "te o efe", r"\bTP\b": "te pe", r"\bCTU\b": "ce te u", r"\bCTD\b": "ce te de",
+    r"\bF TRIG\b": "efe trig", r"\bCASE\b": "keis", r"\bWHILE\b": "guail", r"\bREPEAT\b": "ripit",
+    r"\bEND IF\b": "end if", r"\bFOR\b": "for", r"\bIF\b": "if", r"\bMermaid\b": "Mérmeid",
+    r"\bTwinSAFE\b": "Tuin Seif", r"\bGit\b": "Guit", r"\bAT\b": "at",
 }
 
 

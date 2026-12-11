@@ -178,3 +178,6 @@ table.datos td.num, table.datos th.num { text-align: right; font-variant-numeric
 .st-com { color: #8b95a7; font-style: italic; }
 .texto-ley table { border-collapse: collapse; width: 100%; font-size: .92rem; }
 .texto-ley th, .texto-ley td { border: 1px solid var(--borde); padding: 6px 8px; text-align: left; }
+.texto-ley .diagrama { overflow-x: auto; margin: 12px 0; text-align: center; }
+.texto-ley .diagrama svg { max-width: 100%; height: auto; }
+.texto-ley .diagrama details { text-align: left; }

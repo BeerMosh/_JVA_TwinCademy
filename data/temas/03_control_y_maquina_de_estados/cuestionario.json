@@ -1,0 +1,61 @@
+{
+ "tema": "Lección 03 · Instrucciones de control y máquina de estados",
+ "preguntas": [
+  {
+   "id": "TC03-001",
+   "enunciado": "En un CASE, ¿qué significa la etiqueta 3..9?",
+   "opciones": ["Los valores 3 y 9", "Cualquier valor entre 3 y 9, ambos incluidos", "Tres de cada nueve ciclos", "Error de sintaxis"],
+   "correcta": 1,
+   "explicacion": "En CASE se pueden usar rangos: 3..9 abarca del 3 al 9 incluidos. Para valores sueltos se separan con comas."
+  },
+  {
+   "id": "TC03-002",
+   "enunciado": "¿Qué ocurre si dentro de un WHILE esperas a que una entrada cambie de valor?",
+   "opciones": ["El PLC espera sin problema", "Se salta el bucle", "La tarea se bloquea, porque las entradas solo se actualizan entre ciclos", "La entrada se actualiza dentro del bucle"],
+   "correcta": 2,
+   "explicacion": "Las entradas se leen al principio de cada ciclo. Dentro del bucle no cambian, así que el bucle no termina y la tarea excede su tiempo."
+  },
+  {
+   "id": "TC03-003",
+   "enunciado": "¿Para qué es adecuado un bucle FOR en un PLC?",
+   "opciones": ["Para esperar a que un cilindro llegue a su final de carrera", "Para hacer pausas", "Para repetir la tarea", "Para recorrer los elementos de un array"],
+   "correcta": 3,
+   "explicacion": "Los bucles sirven para recorrer datos. Las esperas se hacen con temporizadores y estados, ciclo a ciclo."
+  },
+  {
+   "id": "TC03-004",
+   "enunciado": "¿Qué guarda la variable principal de una máquina de estados?",
+   "opciones": ["El paso o estado actual de la secuencia", "El tiempo de ciclo", "Todas las salidas", "El número de errores"],
+   "correcta": 0,
+   "explicacion": "La máquina de estados guarda el paso actual, normalmente en una enumeración, y el CASE ejecuta solo lo de ese paso."
+  },
+  {
+   "id": "TC03-005",
+   "enunciado": "¿Dónde conviene comprobar los fallos en una máquina de estados?",
+   "opciones": ["Solo en el estado MARCHA", "Fuera del CASE, para que actúen en cualquier estado", "En un estado propio que se visita cada 10 ciclos", "Al final del programa, después de las salidas"],
+   "correcta": 1,
+   "explicacion": "Los fallos tienen prioridad: se comprueban fuera del CASE para llevar la máquina a FALLO desde cualquier estado."
+  },
+  {
+   "id": "TC03-006",
+   "enunciado": "¿Cuál es la forma recomendada de escribir la salida del motor?",
+   "opciones": ["bMotor := TRUE en cada estado que lo necesite", "Con SET y RESET en estados distintos", "En un solo sitio, a partir del estado: bMotor := eEstado = E_EstadoCinta.MARCHA", "Desde la HMI"],
+   "correcta": 2,
+   "explicacion": "Calcular cada salida en un único sitio a partir del estado evita que se quede activada por error al cambiar de paso."
+  },
+  {
+   "id": "TC03-007",
+   "enunciado": "¿Qué protege de verdad a las personas cuando se pulsa una seta de emergencia?",
+   "opciones": ["El estado FALLO del programa", "El circuito de seguridad (cableado o PLC de seguridad como TwinSAFE)", "El tiempo de ciclo corto", "La HMI"],
+   "correcta": 1,
+   "explicacion": "La emergencia corta la energía por un circuito de seguridad. El PLC estándar solo se entera para pasar a FALLO."
+  },
+  {
+   "id": "TC03-008",
+   "enunciado": "¿Qué diferencia a AND_THEN de AND?",
+   "opciones": ["AND_THEN solo evalúa la segunda condición si la primera es TRUE", "AND_THEN es más lento", "AND_THEN solo vale para BOOL de salida", "Ninguna"],
+   "correcta": 0,
+   "explicacion": "AND_THEN corta la evaluación si la primera parte es FALSE. Sirve para no acceder a un índice o puntero no válido."
+  }
+ ]
+}

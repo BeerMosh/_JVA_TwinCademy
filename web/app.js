@@ -199,7 +199,7 @@ async function vistaTema(id, pestana) {
     <section id="contenido"></section>`;
   const $c = document.getElementById("contenido");
   if (pestana === "ley") pintarLey($c, tema);
-  else if (pestana === "resumen") $c.innerHTML = tema.resumen ? `<article class="tarjeta texto-ley">${md(tema.resumen)}</article>` : avisoSinContenido("resumen");
+  else if (pestana === "resumen") { $c.innerHTML = tema.resumen ? `<article class="tarjeta texto-ley">${md(tema.resumen)}</article>` : avisoSinContenido("resumen"); dibujarDiagramas($c); }
   else if (pestana === "test") pintarConfigTest($c, tema);
   else if (pestana === "audio") pintarAudio($c, tema);
   else if (pestana === "mapa") await pintarMapa($c, tema);
@@ -219,6 +219,7 @@ function pintarLey($c, tema) {
       <button class="btn btn-sec" data-letra="1" type="button" aria-label="Letra más grande">A+</button>
     </div>
     <article class="tarjeta texto-ley" id="texto-ley">${md(tema.ley)}</article>`;
+  dibujarDiagramas($c);
   const $ol = document.getElementById("indice-ley");
   document.querySelectorAll("#texto-ley h3").forEach((h, i) => {
     h.id = `art-${i}`;
@@ -489,6 +490,23 @@ function cargarMermaid() {
   }
   return mermaidListo;
 }
+// Dibuja los bloques ```mermaid de una lección (máquinas de estados, flujos...). Si falla, queda el código.
+async function dibujarDiagramas($raiz) {
+  const bloques = [...$raiz.querySelectorAll("pre > code.language-mermaid")];
+  if (!bloques.length) return;
+  const mermaid = await cargarMermaid();
+  for (const [i, code] of bloques.entries()) {
+    const fuente = code.textContent;
+    try {
+      const { svg } = await mermaid.render(`diag-${Date.now()}-${i}`, fuente);
+      const div = document.createElement("div");
+      div.className = "diagrama";
+      div.innerHTML = `${svg}<details><summary>Ver el código Mermaid</summary><pre><code>${esc(fuente)}</code></pre></details>`;
+      code.parentElement.replaceWith(div);
+    } catch (e) { /* sintaxis no válida: se deja el código */ }
+  }
+}
+
 async function pintarMapa($c, tema) {
   if (!tema.mapa) { $c.innerHTML = avisoSinContenido("mapa mental"); return; }
   $c.innerHTML = `
