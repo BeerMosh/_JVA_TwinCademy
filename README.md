@@ -34,6 +34,7 @@ Si la voz pronuncia mal un término, añádelo a `PRONUNCIACION` en `src/generar
 | Carpeta | Lección |
 |---|---|
 | `01_instalar_y_primer_programa` | Instalar TwinCAT 3 y tu primer programa (curso "TwinCAT 3 desde cero") |
+| `02_variables_tipos_y_organizacion` | Variables, tipos de datos y organización del proyecto |
 
 Para crear una nueva, copia `data/temas/_plantilla/` y sigue su `LEEME.md`.
 

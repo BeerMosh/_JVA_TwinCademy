@@ -41,6 +41,8 @@ PRONUNCIACION = {
     r"\bHMI\b": "hache eme i", r"\bFB\b": "efe be", r"\bTON\b": "te o ene", r"\bBOOL\b": "bul",
     r"\bMAIN\b": "mein", r"\bms\b": "milisegundos", r"\bOPC UA\b": "o pe ce u a",
     r"\bVisual Studio\b": "Visual Estudio", r"\bRun\b": "Ran",
+    r"\bUDINT\b": "u de int", r"\bDINT\b": "de int", r"\bLREAL\b": "ele real", r"\bTO\b": "tu",
+    r"\bDUTs?\b": "dut", r"\bGVL\b": "ge uve ele", r"\bPOUs?\b": "pe o u", r"\bR TRIG\b": "erre trig",
 }
 
 

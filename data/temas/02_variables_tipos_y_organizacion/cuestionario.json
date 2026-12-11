@@ -1,0 +1,75 @@
+{
+ "tema": "Lección 02 · Variables, tipos de datos y organización del proyecto",
+ "preguntas": [
+  {
+   "id": "TC02-001",
+   "enunciado": "¿Qué valor tiene una variable INT declarada sin valor inicial?",
+   "opciones": ["Un valor aleatorio", "0", "−1", "No compila sin valor inicial"],
+   "correcta": 1,
+   "explicacion": "Sin valor inicial, los numéricos empiezan en 0, los BOOL en FALSE y los STRING vacíos."
+  },
+  {
+   "id": "TC02-002",
+   "enunciado": "Para contar piezas que nunca serán negativas y pueden pasar de 100 000, ¿qué tipo es más adecuado?",
+   "opciones": ["INT", "BYTE", "REAL", "UDINT"],
+   "correcta": 3,
+   "explicacion": "UDINT es un entero sin signo de 32 bits (hasta 4 294 967 295). INT se desborda en 32 767."
+  },
+  {
+   "id": "TC02-003",
+   "enunciado": "¿Cómo se escribe un texto en Structured Text?",
+   "opciones": ["Entre comillas simples: 'Hola'", "Entre comillas dobles: \"Hola\"", "Entre paréntesis: (Hola)", "Sin comillas"],
+   "correcta": 0,
+   "explicacion": "Los STRING usan comillas simples. Las comillas dobles se reservan para WSTRING."
+  },
+  {
+   "id": "TC02-004",
+   "enunciado": "¿Cuántos caracteres admite un STRING declarado sin tamaño?",
+   "opciones": ["20", "255", "80", "Ilimitados"],
+   "correcta": 2,
+   "explicacion": "Un STRING sin tamaño reserva 80 caracteres. STRING(40) reserva 40."
+  },
+  {
+   "id": "TC02-005",
+   "enunciado": "¿Qué función convierte un UDINT en LREAL?",
+   "opciones": ["LREAL(nPiezas)", "CONVERT(nPiezas, LREAL)", "nPiezas AS LREAL", "UDINT_TO_LREAL(nPiezas)"],
+   "correcta": 3,
+   "explicacion": "Las conversiones siguen el patrón ORIGEN_TO_DESTINO: UDINT_TO_LREAL."
+  },
+  {
+   "id": "TC02-006",
+   "enunciado": "¿Qué consigue el atributo qualified_only en una enumeración?",
+   "opciones": ["Que los valores se guarden al reiniciar", "Obliga a escribir el nombre del tipo delante: E_EstadoCinta.MARCHA", "Que solo se pueda leer", "Que ocupe menos memoria"],
+   "correcta": 1,
+   "explicacion": "Con qualified_only hay que escribir Tipo.Valor, lo que se lee mejor y evita choques entre nombres iguales."
+  },
+  {
+   "id": "TC02-007",
+   "enunciado": "Tienes ST_Cinta con un campo nPiezas y un array aCintas : ARRAY[1..3] OF ST_Cinta. ¿Cómo lees las piezas de la segunda cinta?",
+   "opciones": ["aCintas.nPiezas[2]", "aCintas(2).nPiezas", "aCintas[2].nPiezas", "nPiezas[aCintas 2]"],
+   "correcta": 2,
+   "explicacion": "Primero se elige el elemento del array con corchetes y luego el campo con punto: aCintas[2].nPiezas."
+  },
+  {
+   "id": "TC02-008",
+   "enunciado": "¿Dónde se declaran las variables globales en TwinCAT?",
+   "opciones": ["En una GVL (Global Variable List)", "En MAIN, en un bloque VAR", "En un DUT", "En la PlcTask"],
+   "correcta": 0,
+   "explicacion": "Las globales van en un bloque VAR_GLOBAL dentro de una GVL, y se usan con su nombre delante: GVL_Planta.aCintas."
+  },
+  {
+   "id": "TC02-009",
+   "enunciado": "¿Qué hace falta para que una variable PERSISTENT no se pierda en un corte de tensión repentino?",
+   "opciones": ["Nada, siempre se guarda", "Declararla también CONSTANT", "Ponerla en una GVL", "Un SAI o NOVRAM, porque se guarda al apagar de forma ordenada"],
+   "correcta": 3,
+   "explicacion": "TwinCAT escribe las persistentes en un fichero al apagar de forma ordenada. Ante cortes bruscos hace falta SAI o NOVRAM."
+  },
+  {
+   "id": "TC02-010",
+   "enunciado": "¿Qué bloque detecta el paso de FALSE a TRUE de una señal?",
+   "opciones": ["TON", "R_TRIG", "F_TRIG", "CTU"],
+   "correcta": 1,
+   "explicacion": "R_TRIG da un pulso de un ciclo en el flanco de subida. F_TRIG lo da en el de bajada."
+  }
+ ]
+}
